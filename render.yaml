@@ -1,0 +1,52 @@
+services:
+  # Backend API
+  - type: web
+    name: knoux-backend
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: cd backend && npm install && npm run build
+    startCommand: cd backend && npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        fromDatabase:
+          name: knoux-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: knoux-redis
+          property: connectionString
+
+  # Frontend
+  - type: web
+    name: knoux-frontend
+    env: static
+    region: oregon
+    plan: starter
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://knoux-backend.onrender.com/api
+
+  # Redis Cache
+  - type: redis
+    name: knoux-redis
+    region: oregon
+    plan: starter
+    maxmemoryPolicy: allkeys-lru
+
+databases:
+  # PostgreSQL Database
+  - name: knoux-db
+    region: oregon
+    plan: starter
+    databaseName: knoux
+    user: knoux
