@@ -15,10 +15,10 @@ const Dashboard: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
 
-  const { currentProject, fetchProject, isLoading } = useProjectStore();
+  const { currentProject, fetchProject, isLoading, analysisResult, error } = useProjectStore();
 
-  const { isActivationModalOpen, currentFeature, closeActivationModal } =
-    useLicenseStore();
+  // keep license store imported for side-effects (if any)
+  useLicenseStore();
 
   const [showActivation, setShowActivation] = useState(false);
   const [lockedFeature, setLockedFeature] = useState<{

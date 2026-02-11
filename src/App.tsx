@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import SplashScreen from '@/components/SplashScreen';
 import LandingPage from '@/pages/LandingPage';
 import Dashboard from '@/pages/Dashboard';
+import AnalysisPage from '@/pages/analysis/AnalysisPage';
 import UploadZone from '@/components/upload/UploadZone';
 import { useProjectStore } from '@/store/useProjectStore';
 
@@ -74,6 +75,7 @@ function App() {
         />
         
         <Route path="/project/:projectId" element={<Dashboard />} />
+        <Route path="/project/:projectId/analysis" element={<AnalysisPage />} />
         
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
