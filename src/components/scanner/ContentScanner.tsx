@@ -31,7 +31,6 @@ const severityConfig: Record<IssueSeverity, { color: string; icon: React.Element
 
 const ContentScanner: React.FC<ContentScannerProps> = ({ issues }) => {
   const issueTypes = Object.entries(issues.byType).filter(([_, count]) => count > 0);
-  const severities = Object.entries(issues.bySeverity).filter(([_, count]) => count > 0);
 
   return (
     <div className="glass-card p-6">

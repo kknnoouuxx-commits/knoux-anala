@@ -507,7 +507,7 @@ const demoAnalysisResult: AnalysisResult = {
 
 export const useProjectStore = create<ProjectState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       projects: [],
       currentProject: null,
       analysisResult: null,
@@ -611,7 +611,7 @@ export const useProjectStore = create<ProjectState>()(
         }
       },
 
-      analyzeProject: async (id) => {
+      analyzeProject: async () => {
         set({ isLoading: true, error: null });
         try {
           await new Promise((resolve) => setTimeout(resolve, 3000));
