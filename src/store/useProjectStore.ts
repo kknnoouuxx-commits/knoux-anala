@@ -562,11 +562,11 @@ export const useProjectStore = create<ProjectState>()(
         set({ isLoading: true, error: null });
         try {
           await new Promise((resolve) => setTimeout(resolve, 500));
-          if (id === "demo-001") {
-            set({ currentProject: demoProject, isLoading: false });
-          } else {
-            set({ error: "Project not found", isLoading: false });
-          }
+          set({ 
+            currentProject: demoProject,
+            analysisResult: demoAnalysisResult,
+            isLoading: false 
+          });
         } catch (err) {
           set({ error: "Failed to fetch project", isLoading: false });
         }
