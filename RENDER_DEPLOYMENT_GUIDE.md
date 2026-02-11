@@ -12,11 +12,13 @@
 ## 🔑 الخطوة 1: إنشاء حساب Render و الإعدادات الأولية
 
 ### 1.1 - إنشاء حساب Render
+
 1. اذهب إلى [render.com](https://render.com)
 2. اضغط "Get Started" → "Sign up with GitHub"
 3. وافق على permissions (Render يحتاج access للـ repositories)
 
 ### 1.2 - ربط GitHub مع Render
+
 - اذهب إلى **Dashboard** → **Settings** → **GitHub**
 - اختر الـ organization أو الحساب الشخصي
 - وافق على permissions
@@ -26,6 +28,7 @@
 ## 🗄️ الخطوة 2: إنشاء PostgreSQL Database
 
 ### 2.1 - إنشاء Database جديد
+
 ```
 1. Click "New +" button → "PostgreSQL"
 2. اختر هذه الإعدادات:
@@ -37,6 +40,7 @@
 ```
 
 ### 2.2 - احفظ البيانات:
+
 ```ini
 POSTGRES_USER=knoux
 POSTGRES_PASSWORD=[سيُعطيك كلمة مرور عشوائية - احفظها]
@@ -48,6 +52,7 @@ DATABASE_URL=postgresql://[user]:[password]@[host]:[port]/knoux
 ## 🔴 الخطوة 3: إنشاء Redis Cache
 
 ### 3.1 - إنشاء Redis جديد
+
 ```
 1. Click "New +" button → "Redis"
 2. اختر هذه الإعدادات:
@@ -58,6 +63,7 @@ DATABASE_URL=postgresql://[user]:[password]@[host]:[port]/knoux
 ```
 
 ### 3.2 - احفظ البيانات:
+
 ```
 REDIS_URL=[ستُعطيك URL - احفظها]
 ```
@@ -67,23 +73,27 @@ REDIS_URL=[ستُعطيك URL - احفظها]
 ## 🔙 الخطوة 4: نشر Backend API
 
 ### 4.1 - إنشاء Web Service للـ Backend
+
 ```
 1. Click "New +" button → "Web Service"
 2. اختر "knoux-anala" repository
 3. اضغط "Select" → choose branch: "main"
 4. ملء الإعدادات:
-   ```
-   Name: knoux-backend
-   Environment: Node
-   Build Command: cd backend && npm install && npm run build
-   Start Command: node dist/main
-   ```
+```
+
+Name: knoux-backend
+Environment: Node
+Build Command: cd backend && npm install && npm run build
+Start Command: node dist/main
+
+```
 5. اختر الإعدادات:
-   - Region: Singapore أو Oregon
-   - Plan: Starter
+- Region: Singapore أو Oregon
+- Plan: Starter
 ```
 
 ### 4.2 - إضافة Environment Variables للـ Backend
+
 ```
 في قسم "Environment" أضف:
 
@@ -99,6 +109,7 @@ NODE_OPTIONS              = --max-old-space-size=512
 ```
 
 ### 4.3 - Deploy Backend
+
 - اضغط "Create Web Service"
 - انتظر البناء والنشر (يستغرق 5-10 دقائق)
 - ستحصل على URL مثل: `https://knoux-backend.onrender.com`
@@ -108,19 +119,24 @@ NODE_OPTIONS              = --max-old-space-size=512
 ## 🎨 الخطوة 5: نشر Frontend
 
 ### 5.1 - إنشاء Static Site للـ Frontend
+
 ```
 1. Click "New +" → "Static Site"
 2. اختر "knoux-anala" repository
 3. ملء الإعدادات:
-   ```
-   Name: knoux-frontend
-   Root Directory: (اتركه فارغ)
-   Build Command: npm install && npm run build
-   Publish Directory: dist
-   ```
+```
+
+Name: knoux-frontend
+Root Directory: (اتركه فارغ)
+Build Command: npm install && npm run build
+Publish Directory: dist
+
+```
+
 ```
 
 ### 5.2 - إضافة Environment Variables للـ Frontend
+
 ```
 VITE_API_URL = https://knoux-backend.onrender.com/api
 VITE_APP_NAME = KNOUX Project Intelligence
@@ -128,6 +144,7 @@ VITE_APP_VERSION = 1.0.0
 ```
 
 ### 5.3 - Deploy Frontend
+
 - اضغط "Create Static Site"
 - انتظر البناء والنشر (3-5 دقائق)
 - ستحصل على URL مثل: `https://knoux-frontend.onrender.com`
@@ -137,6 +154,7 @@ VITE_APP_VERSION = 1.0.0
 ## 🧪 الخطوة 6: الاختبار والتحقق
 
 ### 6.1 - اختبر Frontend
+
 ```
 1. افتح: https://knoux-frontend.onrender.com
 2. تحقق من:
@@ -147,6 +165,7 @@ VITE_APP_VERSION = 1.0.0
 ```
 
 ### 6.2 - اختبر Backend API
+
 ```
 1. افتح في المتصفح:
    https://knoux-backend.onrender.com/api/status
@@ -159,6 +178,7 @@ VITE_APP_VERSION = 1.0.0
 ```
 
 ### 6.3 - اختبر Database Connection
+
 ```
 1. في Render Dashboard، اذهب إلى Database → Query
 2. جرب:
@@ -166,6 +186,7 @@ VITE_APP_VERSION = 1.0.0
 ```
 
 ### 6.4 - اختبر الـ Analytics Dashboard
+
 ```
 1. افتح: https://knoux-frontend.onrender.com
 2. اضغط "جرب النسخة التجريبية"
@@ -182,12 +203,14 @@ VITE_APP_VERSION = 1.0.0
 ## 🔄 الخطوة 7: إعداد CI/CD قيد المراجعة
 
 ### 7.1 - GitHub Actions
+
 ```
 المستودع فيه .github/workflows/ci-cd.yml
 سيقوم تلقائياً بـ build وعمل tests على كل push
 ```
 
 ### 7.2 - Auto-Deploy من Render
+
 ```
 Render يراقب الـ main branch
 على كل push جديد، سيقوم بـ:
@@ -201,6 +224,7 @@ Render يراقب الـ main branch
 ## 📊 الخطوة 8: المراقبة والـ Logs
 
 ### 8.1 - مراقبة Backend في Render
+
 ```
 1. Dashboard → knoux-backend
 2. اضغط "Logs"
@@ -208,6 +232,7 @@ Render يراقب الـ main branch
 ```
 
 ### 8.2 - مراقبة Frontend في Render
+
 ```
 1. Dashboard → knoux-frontend
 2. اضغط "Build Logs"
@@ -215,6 +240,7 @@ Render يراقب الـ main branch
 ```
 
 ### 8.3 - مراقبة Database
+
 ```
 1. Dashboard → knoux-db
 2. اضغط "Info" لشوف استهلاك الموارد
@@ -225,6 +251,7 @@ Render يراقب الـ main branch
 ## 🆘 حل المشاكل الشائعة
 
 ### مشكلة: "Build failed"
+
 ```
 الحل:
 1. اذهب إلى Logs
@@ -236,6 +263,7 @@ Render يراقب الـ main branch
 ```
 
 ### مشكلة: "Database connection error"
+
 ```
 الحل:
 1. تأكد من DATABASE_URL صح
@@ -244,6 +272,7 @@ Render يراقب الـ main branch
 ```
 
 ### مشكلة: "API endpoint doen't respond"
+
 ```
 الحل:
 1. افتح Backend logs
@@ -252,6 +281,7 @@ Render يراقب الـ main branch
 ```
 
 ### مشكلة: "npm install timeout"
+
 ```
 الحل:
 1. زيادة timeout في build command:
@@ -264,6 +294,7 @@ Render يراقب الـ main branch
 ## 💾 الخطوة 9: Backup و Recovery
 
 ### 9.1 - Backup Database
+
 ```
 1. في Render Database:
    - اذهب إلى "Database" → "Backups"
@@ -271,6 +302,7 @@ Render يراقب الـ main branch
 ```
 
 ### 9.2 - Restore من Backup
+
 ```
 1. اذهب إلى Query tab
 2. اختر "Restore from backup"
@@ -287,7 +319,7 @@ Render يراقب الـ main branch
 ✅ **Backend API**: https://knoux-backend.onrender.com/api  
 ✅ **Database**: PostgreSQL صالح على Render  
 ✅ **Redis Cache**: Cache موزع  
-✅ **CI/CD**: نشر آلي على كل push  
+✅ **CI/CD**: نشر آلي على كل push
 
 ---
 
