@@ -1,8 +1,15 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Loader2, CheckCircle, Circle, AlertTriangle, Clock, Zap } from 'lucide-react';
-import { useProjectStore } from '@/store/useProjectStore';
+import { useProjectStore } from "@/store/useProjectStore";
+import { motion } from "framer-motion";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle,
+  Clock,
+  Loader2,
+  Zap,
+} from "lucide-react";
+import React, { useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 const RoadmapPage: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -35,26 +42,26 @@ const RoadmapPage: React.FC = () => {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'P1':
-        return 'text-red-400 bg-red-500/20';
-      case 'P2':
-        return 'text-orange-400 bg-orange-500/20';
-      case 'P3':
-        return 'text-yellow-400 bg-yellow-500/20';
-      case 'P4':
-        return 'text-blue-400 bg-blue-500/20';
+      case "P1":
+        return "text-red-400 bg-red-500/20";
+      case "P2":
+        return "text-orange-400 bg-orange-500/20";
+      case "P3":
+        return "text-yellow-400 bg-yellow-500/20";
+      case "P4":
+        return "text-blue-400 bg-blue-500/20";
       default:
-        return 'text-gray-400 bg-gray-500/20';
+        return "text-gray-400 bg-gray-500/20";
     }
   };
 
   const getImpactIcon = (impact: string) => {
     switch (impact) {
-      case 'high':
+      case "high":
         return <Zap className="text-red-400" size={16} />;
-      case 'medium':
+      case "medium":
         return <AlertTriangle className="text-yellow-400" size={16} />;
-      case 'low':
+      case "low":
         return <Clock className="text-blue-400" size={16} />;
       default:
         return null;
@@ -63,19 +70,21 @@ const RoadmapPage: React.FC = () => {
 
   const getEffortLabel = (effort: string) => {
     switch (effort) {
-      case 'low':
-        return 'سهل';
-      case 'medium':
-        return 'متوسط';
-      case 'high':
-        return 'صعب';
+      case "low":
+        return "سهل";
+      case "medium":
+        return "متوسط";
+      case "high":
+        return "صعب";
       default:
         return effort;
     }
   };
 
-  const quickWins = roadmap.filter(t => t.impact === 'high' && t.effort === 'low');
-  const completed = roadmap.filter(t => t.completed).length;
+  const quickWins = roadmap.filter(
+    (t) => t.impact === "high" && t.effort === "low",
+  );
+  const completed = roadmap.filter((t) => t.completed).length;
   const progress = (completed / roadmap.length) * 100;
 
   return (
@@ -106,7 +115,9 @@ const RoadmapPage: React.FC = () => {
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-bold text-white">تقدم الخطة</h3>
-            <span className="text-green-400 font-bold">{completed}/{roadmap.length} مكتمل</span>
+            <span className="text-green-400 font-bold">
+              {completed}/{roadmap.length} مكتمل
+            </span>
           </div>
           <div className="h-3 bg-gray-800 rounded-full overflow-hidden">
             <motion.div
@@ -158,27 +169,33 @@ const RoadmapPage: React.FC = () => {
           transition={{ delay: 0.2 }}
         >
           <h3 className="text-lg font-bold text-white mb-4">جميع المهام</h3>
-          
+
           <div className="space-y-3">
             {roadmap.map((task, index) => (
               <motion.div
                 key={index}
                 className={`flex items-center gap-4 p-4 bg-black/30 rounded-lg border ${
-                  task.completed ? 'border-green-500/50' : 'border-gray-800'
+                  task.completed ? "border-green-500/50" : "border-gray-800"
                 }`}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.05 }}
               >
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                  task.completed ? 'bg-green-500' : 'border-2 border-gray-600'
-                }`}>
-                  {task.completed && <CheckCircle size={14} className="text-black" />}
+                <div
+                  className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                    task.completed ? "bg-green-500" : "border-2 border-gray-600"
+                  }`}
+                >
+                  {task.completed && (
+                    <CheckCircle size={14} className="text-black" />
+                  )}
                 </div>
-                
+
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className={`px-2 py-0.5 rounded text-xs ${getPriorityColor(task.priority)}`}>
+                    <span
+                      className={`px-2 py-0.5 rounded text-xs ${getPriorityColor(task.priority)}`}
+                    >
                       {task.priority}
                     </span>
                     {getImpactIcon(task.impact)}
@@ -186,13 +203,17 @@ const RoadmapPage: React.FC = () => {
                   </div>
                   <p className="text-gray-400 text-sm">{task.description}</p>
                 </div>
-                
+
                 <div className="flex items-center gap-2">
-                  <span className={`px-2 py-1 rounded text-xs ${
-                    task.effort === 'low' ? 'bg-green-500/20 text-green-400' :
-                    task.effort === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
-                    'bg-red-500/20 text-red-400'
-                  }`}>
+                  <span
+                    className={`px-2 py-1 rounded text-xs ${
+                      task.effort === "low"
+                        ? "bg-green-500/20 text-green-400"
+                        : task.effort === "medium"
+                          ? "bg-yellow-500/20 text-yellow-400"
+                          : "bg-red-500/20 text-red-400"
+                    }`}
+                  >
                     {getEffortLabel(task.effort)}
                   </span>
                 </div>

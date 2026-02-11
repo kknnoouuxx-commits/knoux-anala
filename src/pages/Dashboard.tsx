@@ -1,36 +1,30 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Download, Settings, Loader2 } from 'lucide-react';
-import ProjectSummary from '@/components/dashboard/ProjectSummary';
-import ProjectDNA from '@/components/dashboard/ProjectDNA';
-import ProjectScore from '@/components/dashboard/ProjectScore';
-import ProgressRings from '@/components/dashboard/ProgressRings';
-import QuickActions from '@/components/dashboard/QuickActions';
-import ActivationModal from '@/components/activation/ActivationModal';
-import { useProjectStore } from '@/store/useProjectStore';
-import { useLicenseStore } from '@/store/useLicenseStore';
+import ActivationModal from "@/components/activation/ActivationModal";
+import ProgressRings from "@/components/dashboard/ProgressRings";
+import ProjectDNA from "@/components/dashboard/ProjectDNA";
+import ProjectScore from "@/components/dashboard/ProjectScore";
+import ProjectSummary from "@/components/dashboard/ProjectSummary";
+import QuickActions from "@/components/dashboard/QuickActions";
+import { useLicenseStore } from "@/store/useLicenseStore";
+import { useProjectStore } from "@/store/useProjectStore";
+import { motion } from "framer-motion";
+import { ArrowLeft, Download, Loader2, Settings } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 const Dashboard: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
-  
-  const { 
-    currentProject, 
-    analysisResult, 
-    fetchProject, 
-    isLoading, 
-    error 
-  } = useProjectStore();
-  
-  const { 
-    isActivationModalOpen, 
-    currentFeature, 
-    closeActivationModal 
-  } = useLicenseStore();
+
+  const { currentProject, fetchProject, isLoading } = useProjectStore();
+
+  const { isActivationModalOpen, currentFeature, closeActivationModal } =
+    useLicenseStore();
 
   const [showActivation, setShowActivation] = useState(false);
-  const [lockedFeature, setLockedFeature] = useState<{ name: string; code: string } | null>(null);
+  const [lockedFeature, setLockedFeature] = useState<{
+    name: string;
+    code: string;
+  } | null>(null);
 
   useEffect(() => {
     if (projectId) {
@@ -47,7 +41,10 @@ const Dashboard: React.FC = () => {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-center">
-          <Loader2 size={48} className="text-yellow-400 animate-spin mx-auto mb-4" />
+          <Loader2
+            size={48}
+            className="text-yellow-400 animate-spin mx-auto mb-4"
+          />
           <p className="text-gray-400">جاري تحميل المشروع...</p>
         </div>
       </div>
@@ -58,9 +55,9 @@ const Dashboard: React.FC = () => {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-center">
-          <p className="text-red-400 mb-4">{error || 'المشروع غير موجود'}</p>
+          <p className="text-red-400 mb-4">{error || "المشروع غير موجود"}</p>
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate("/")}
             className="neon-button flex items-center gap-2"
           >
             <ArrowLeft size={18} />
@@ -79,17 +76,19 @@ const Dashboard: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate("/")}
                 className="text-gray-400 hover:text-white transition-colors"
               >
                 <ArrowLeft size={24} />
               </button>
               <div>
-                <h1 className="text-xl font-bold text-white">{currentProject.name}</h1>
+                <h1 className="text-xl font-bold text-white">
+                  {currentProject.name}
+                </h1>
                 <p className="text-gray-400 text-sm">لوحة التحكم</p>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-3">
               <button className="p-2 text-gray-400 hover:text-white transition-colors">
                 <Download size={20} />
@@ -162,24 +161,34 @@ const Dashboard: React.FC = () => {
             transition={{ delay: 0.6 }}
           >
             <div className="glass-card p-6">
-              <h3 className="text-lg font-bold text-white mb-4">نتائج التحليل</h3>
-              
+              <h3 className="text-lg font-bold text-white mb-4">
+                نتائج التحليل
+              </h3>
+
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="p-4 bg-black/30 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">إجمالي الملفات</p>
-                  <p className="text-2xl font-bold text-white">{analysisResult.files.length}</p>
+                  <p className="text-2xl font-bold text-white">
+                    {analysisResult.files.length}
+                  </p>
                 </div>
                 <div className="p-4 bg-black/30 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">المشاكل المكتشفة</p>
-                  <p className="text-2xl font-bold text-yellow-400">{analysisResult.issues.total}</p>
+                  <p className="text-2xl font-bold text-yellow-400">
+                    {analysisResult.issues.total}
+                  </p>
                 </div>
                 <div className="p-4 bg-black/30 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">اللغات</p>
-                  <p className="text-2xl font-bold text-green-400">{analysisResult.languages.length}</p>
+                  <p className="text-2xl font-bold text-green-400">
+                    {analysisResult.languages.length}
+                  </p>
                 </div>
                 <div className="p-4 bg-black/30 rounded-lg">
                   <p className="text-gray-400 text-sm mb-1">الديون التقنية</p>
-                  <p className="text-2xl font-bold text-red-400">{analysisResult.technicalDebt.codeSmells.length}</p>
+                  <p className="text-2xl font-bold text-red-400">
+                    {analysisResult.technicalDebt.codeSmells.length}
+                  </p>
                 </div>
               </div>
             </div>

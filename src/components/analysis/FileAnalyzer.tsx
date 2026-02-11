@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface FileInfo {
   path: string;
@@ -29,13 +29,20 @@ const FileAnalyzer: React.FC<FileAnalyzerProps> = ({ files }) => {
       <h3 className="text-lg font-bold text-white mb-4">أخطر الملفات</h3>
       <div className="space-y-2">
         {files.slice(0, 10).map((f, i) => (
-          <div key={i} className="p-3 bg-black/20 rounded-lg flex items-center justify-between">
+          <div
+            key={i}
+            className="p-3 bg-black/20 rounded-lg flex items-center justify-between"
+          >
             <div>
               <div className="text-white text-sm">{f.path}</div>
-              <div className="text-gray-400 text-xs">{f.lines} سطر — تعقيد: {f.complexity}</div>
+              <div className="text-gray-400 text-xs">
+                {f.lines} سطر — تعقيد: {f.complexity}
+              </div>
             </div>
             <div className="text-right">
-              <div className="text-yellow-400 font-semibold">{f.heat ?? '--'}°</div>
+              <div className="text-yellow-400 font-semibold">
+                {f.heat ?? "--"}°
+              </div>
               <div className="text-gray-400 text-xs">{f.status}</div>
             </div>
           </div>

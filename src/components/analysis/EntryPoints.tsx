@@ -1,9 +1,9 @@
-import React from 'react';
-import { Play } from 'lucide-react';
+import { Play } from "lucide-react";
+import React from "react";
 
 interface EntryPoint {
   path: string;
-  type: 'frontend' | 'backend' | 'other';
+  type: "frontend" | "backend" | "other";
 }
 
 interface EntryPointsProps {
@@ -28,7 +28,10 @@ const EntryPoints: React.FC<EntryPointsProps> = ({ entryPoints }) => {
 
       <ul className="space-y-2">
         {entryPoints.map((ep, idx) => (
-          <li key={idx} className="flex items-center justify-between p-3 bg-black/20 rounded-lg">
+          <li
+            key={idx}
+            className="flex items-center justify-between p-3 bg-black/20 rounded-lg"
+          >
             <div className="flex items-center gap-3">
               <Play className="text-yellow-400" size={16} />
               <div>
@@ -36,7 +39,9 @@ const EntryPoints: React.FC<EntryPointsProps> = ({ entryPoints }) => {
                 <div className="text-gray-400 text-xs">{ep.type}</div>
               </div>
             </div>
-            <button className="text-xs text-yellow-300 border border-yellow-400 px-2 py-1 rounded">عرض</button>
+            <button className="text-xs text-yellow-300 border border-yellow-400 px-2 py-1 rounded">
+              عرض
+            </button>
           </li>
         ))}
       </ul>

@@ -1,18 +1,18 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-import type { LanguageStat } from '@/types';
+import type { LanguageStat } from "@/types";
+import { motion } from "framer-motion";
+import React from "react";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 interface LanguageChartProps {
   languages: LanguageStat[];
 }
 
 const LanguageChart: React.FC<LanguageChartProps> = ({ languages }) => {
-  const data = languages.map(lang => ({
+  const data = languages.map((lang) => ({
     name: lang.name,
     value: lang.count,
     percentage: lang.percentage,
-    color: lang.color
+    color: lang.color,
   }));
 
   const CustomTooltip = ({ active, payload }: any) => {
@@ -31,8 +31,10 @@ const LanguageChart: React.FC<LanguageChartProps> = ({ languages }) => {
 
   return (
     <div className="glass-card p-6">
-      <h3 className="text-lg font-bold text-white mb-4">لغات و تقنيات المشروع</h3>
-      
+      <h3 className="text-lg font-bold text-white mb-4">
+        لغات و تقنيات المشروع
+      </h3>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Pie Chart */}
         <div className="h-64">
@@ -73,7 +75,9 @@ const LanguageChart: React.FC<LanguageChartProps> = ({ languages }) => {
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <span className="text-white font-medium">{lang.name}</span>
-                  <span className="text-gray-400 text-sm">{lang.count} ملف</span>
+                  <span className="text-gray-400 text-sm">
+                    {lang.count} ملف
+                  </span>
                 </div>
                 <div className="mt-1 h-2 bg-gray-800 rounded-full overflow-hidden">
                   <motion.div
